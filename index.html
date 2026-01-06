@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Your Online Shopping Destination</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #06ffa5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+            background-color: #f5f5f5;
+        }
+
+        body.lang-my {
+            font-family: 'Noto Sans Myanmar', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Header Styles */
+        .top-bar {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .language-selector {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .language-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .language-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            min-width: 150px;
+            display: none;
+            z-index: 1001;
+            margin-top: 5px;
+        }
+
+        .language-menu.show {
+            display: block;
+        }
+
+        .language-option {
+            padding: 10px 15px;
+            cursor: pointer;
+            color: var(--dark-color);
+            transition: background-color 0.3s;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .language-option:last-child {
+            border-bottom: none;
+        }
+
+        .language-option:hover {
+            background-color: var(--light-color);
+        }
+
+        .language-option.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .main-header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            padding-right: 45px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            margin-right: 25px;
+        }
+
+        .nav-menu a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icons a {
+            color: var(--dark-color);
+            margin-left: 20px;
+            font-size: 20px;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('image.png');
+            background-size: cover;
+            background-position: center;
+            height: 900px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Categories Section */
+        .categories-section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .category-card-body {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Products Section */
+        .products-section {
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img-container img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-category {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-right: 5px;
+        }
+
+        .rating-count {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .old-price {
+            font-size: 16px;
+            color: #777;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+
+        /* How to Buy Section */
+        .how-to-buy-section {
+            background-color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+
+        .roadmap {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 50px;
+        }
+
+        .roadmap:before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            right: 50px;
+            height: 4px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .roadmap-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 200px;
+        }
+
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 20px;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #e0e0e0;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .step-description {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Chat Box Styles */
+        .chat-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .chat-button:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .chat-box {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            align-self: flex-end;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+        }
+
+        .message-content {
+            padding: 10px 15px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background-color: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.bot .message-content {
+            background-color: #e0e0e0;
+            color: var(--dark-color);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .chat-input {
+            flex-grow: 1;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            padding: 8px 15px;
+            outline: none;
+        }
+
+        .chat-send {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-column h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .newsletter-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .newsletter-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .roadmap {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .roadmap:before {
+                top: 50px;
+                left: 30px;
+                right: 30px;
+                bottom: auto;
+            
+                height: auto;
+                width: 4px;
+            }
+
+            .roadmap-step {
+                margin-bottom: 40px;
+            }
+
+            .chat-box {
+                width: 300px;
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .search-bar {
+                margin: 15px 0;
+            }
+
+            .chat-box {
+                width: 280px;
+                height: 380px;
+                right: -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <span><i class="fas fa-phone"></i> +1 (555) 123-4567</span>
+                    <span class="ms-3"><i class="fas fa-envelope"></i> info@shophub.com</span>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="language-dropdown">
+                        <div class="language-selector" onclick="toggleLanguageMenu()">
+                            <i class="fas fa-globe"></i> <span id="currentLang">English</span> <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="language-menu" id="languageMenu">
+                            <div class="language-option active" onclick="changeLanguage('en')">English</div>
+                            <div class="language-option" onclick="changeLanguage('my')">မြန်မာ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header py-3">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <a href="#" class="logo">ShopHub</a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-bar">
+                        <input type="text" class="form-control" placeholder="Search for products...">
+                        <button type="button"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="header-icons justify-content-end">
+                        <a href="#"><i class="fas fa-user"></i></a>
+                        <a href="#"><i class="fas fa-heart"></i></a>
+                        <a href="#" class="position-relative">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="badge">3</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-12">
+                    <ul class="nav-menu">
+                        <li><a href="#" data-lang="home">Home</a></li>
+                        <li><a href="#" data-lang="categories">Categories</a></li>
+                        <li><a href="#" data-lang="products">Products</a></li>
+                        <li><a href="#" data-lang="deals">Deals</a></li>
+                        <li><a href="#" data-lang="howToBuy">How to Buy</a></li>
+                        <li><a href="#" data-lang="contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-lang="heroTitle">Discover Amazing Products</h1>
+                <p data-lang="heroSubtitle">Shop the latest trends with unbeatable prices and quality you can trust</p>
+                <button class="btn btn-primary-custom" data-lang="shopNow">Shop Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title" data-lang="shopByCategory">Shop by Category</h2>
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="category-card">
+                        <img src="image.png" alt="Electronics">
+                        <div class="category-card-body">
+                            <h3 data-lang="electronics">Electronics</h3>
+                            <p data-lang="electronicsDesc">Gadgets & Devices</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="category-card">
+                        <img src="image.png" alt="Fashion">
+                        <div class="category-card-body">
+                            <h3 data-lang="fashion">Fashion</h3>
+                            <p data-lang="fashionDesc">Clothing & Accessories</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="category-card">
+                        <img src="image.png" alt="Home & Garden">
+                        <div class="category-card-body">
+                            <h3 data-lang="home">Home & Garden</h3>
+                            <p data-lang="homeDesc">Furniture & Decor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="category-card">
+                        <img src="image.png" alt="Sports">
+                        <div class="category-card-body">
+                            <h3 data-lang="sports">Sports</h3>
+                            <p data-lang="sportsDesc">Equipment & Gear</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title" data-lang="featuredProducts">Featured Products</h2>
+            <div class="row">
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image.png" alt="Product">
+                            <span class="product-badge" data-lang="sale">Sale</span>
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="fas fa-heart"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category" data-lang="electronics">Electronics</div>
+                            <h3 class="product-title">Premium Laptop Pro</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(128)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">$899</span>
+                                <span class="old-price">$1,299</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image.png" alt="Product">
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="fas fa-heart"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category" data-lang="electronics">Electronics</div>
+                            <h3 class="product-title">Wireless Headphones</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="rating-count">(95)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">$149</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image.png" alt="Product">
+                            <span class="product-badge" data-lang="new">New</span>
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="fas fa-heart"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category" data-lang="fashion">Fashion</div>
+                            <h3 class="product-title">Smart Watch Ultra</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="rating-count">(67)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">$299</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="image.png" alt="Product">
+                            <div class="product-actions">
+                                <button class="action-btn"><i class="fas fa-heart"></i></button>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category" data-lang="electronics">Electronics</div>
+                            <h3 class="product-title">Professional Camera</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-count">(43)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">$1,599</span>
+                                <span class="old-price">$1,899</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Buy Section -->
+    <section class="how-to-buy-section">
+        <div class="container">
+            <h2 class="section-title" data-lang="howToBuyTitle">How to Buy</h2>
+            <div class="roadmap">
+                <div class="roadmap-step">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="step-title" data-lang="step1Title">Find Products</h3>
+                    <p class="step-description" data-lang="step1Desc">Browse through our wide selection of products or use the search bar to find exactly what you're looking for.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="step-title" data-lang="step2Title">Add to Cart</h3>
+                    <p class="step-description" data-lang="step2Desc">Select your preferred items and add them to your shopping cart. You can adjust quantities as needed.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="step-title" data-lang="step3Title">Checkout</h3>
+                    <p class="step-description" data-lang="step3Desc">Review your cart and proceed to checkout. Fill in your shipping information and select a payment method.</p>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3 class="step-title" data-lang="step4Title">Receive Order</h3>
+                    <p class="step-description" data-lang="step4Desc">Track your order and receive your items at your doorstep. Enjoy your new products!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="footer-column">
+                        <h4 data-lang="aboutUs">About Us</h4>
+                        <p data-lang="aboutUsDesc">ShopHub is your one-stop destination for quality products at affordable prices. We're committed to providing you with the best shopping experience.</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="footer-column">
+                        <h4 data-lang="quickLinks">Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" data-lang="aboutUsLink">About Us</a></li>
+                            <li><a href="#" data-lang="contactUsLink">Contact Us</a></li>
+                            <li><a href="#" data-lang="faqsLink">FAQs</a></li>
+                            <li><a href="#" data-lang="shippingLink">Shipping & Returns</a></li>
+                            <li><a href="#" data-lang="privacyLink">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="footer-column">
+                        <h4 data-lang="customerService">Customer Service</h4>
+                        <ul class="footer-links">
+                            <li><a href="#" data-lang="trackOrderLink">Track Order</a></li>
+                            <li><a href="#" data-lang="returnsLink">Returns</a></li>
+                            <li><a href="#" data-lang="shippingInfoLink">Shipping Info</a></li>
+                            <li><a href="#" data-lang="paymentLink">Payment Methods</a></li>
+                            <li><a href="#" data-lang="warrantyLink">Warranty</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="footer-column">
+                        <h4 data-lang="newsletter">Newsletter</h4>
+                        <p data-lang="newsletterDesc">Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.</p>
+                        <form class="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Your email">
+                            <button type="submit" class="newsletter-button"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ShopHub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Box -->
+    <div class="chat-container">
+        <button class="chat-button" id="chatButton">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <h3 data-lang="customerSupport">Customer Support</h3>
+                <button class="chat-close" id="chatClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-content" data-lang="welcomeMessage">Hello! How can I help you today?</div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type a message...">
+                <button class="chat-send" id="chatSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                home: "Home",
+                categories: "Categories",
+                products: "Products",
+                deals: "Deals",
+                howToBuy: "How to Buy",
+                contact: "Contact",
+                heroTitle: "Discover Amazing Products",
+                heroSubtitle: "Shop the latest trends with unbeatable prices and quality you can trust",
+                shopNow: "Shop Now",
+                shopByCategory: "Shop by Category",
+                electronics: "Electronics",
+                electronicsDesc: "Gadgets & Devices",
+                fashion: "Fashion",
+                fashionDesc: "Clothing & Accessories",
+                home: "Home & Garden",
+                homeDesc: "Furniture & Decor",
+                sports: "Sports",
+                sportsDesc: "Equipment & Gear",
+                featuredProducts: "Featured Products",
+                sale: "Sale",
+                new: "New",
+                howToBuyTitle: "How to Buy",
+                step1Title: "Find Products",
+                step1Desc: "Browse through our wide selection of products or use the search bar to find exactly what you're looking for.",
+                step2Title: "Add to Cart",
+                step2Desc: "Select your preferred items and add them to your shopping cart. You can adjust quantities as needed.",
+                step3Title: "Checkout",
+                step3Desc: "Review your cart and proceed to checkout. Fill in your shipping information and select a payment method.",
+                step4Title: "Receive Order",
+                step4Desc: "Track your order and receive your items at your doorstep. Enjoy your new products!",
+                aboutUs: "About Us",
+                aboutUsDesc: "ShopHub is your one-stop destination for quality products at affordable prices. We're committed to providing you with the best shopping experience.",
+                quickLinks: "Quick Links",
+                aboutUsLink: "About Us",
+                contactUsLink: "Contact Us",
+                faqsLink: "FAQs",
+                shippingLink: "Shipping & Returns",
+                privacyLink: "Privacy Policy",
+                customerService: "Customer Service",
+                trackOrderLink: "Track Order",
+                returnsLink: "Returns",
+                shippingInfoLink: "Shipping Info",
+                paymentLink: "Payment Methods",
+                warrantyLink: "Warranty",
+                newsletter: "Newsletter",
+                newsletterDesc: "Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.",
+                customerSupport: "Customer Support",
+                welcomeMessage: "Hello! How can I help you today?"
+            },
+            my: {
+                home: "ပင်မစာမျက်နှာ",
+                categories: "အမျိုးအစားများ",
+                products: "ကုန်ပစ္စည်းများ",
+                deals: "အထူးအစီအစဉ်များ",
+                howToBuy: "ဝယ်ယူနည်း",
+                contact: "ဆက်သွယ်ရန်",
+                heroTitle: "အံ့ဩဖွယ်ကောင်းသောကုန်ပစ္စည်းများကိုရှာဖွေပါ",
+                heroSubtitle: "ယုံကြည်စိတ်ချနိုင်သောအရည်အသွေးနှင့် ယှဉ်ပြိုင်နိုင်သောစျေးနှုန်းများဖြင့် နောက်ဆုံးပေါ်ရေပန်းစားမှုများကို ရှော့ပင်လုပ်ပါ",
+                shopNow: "ယခုဝယ်ပါ",
+                shopByCategory: "အမျိုးအစားအလိုက်ရှော့ပင်လုပ်ပါ",
+                electronics: "အီလက်ထရွန်းနစ်ပစ္စည်းများ",
+                electronicsDesc: "ဂက်ဂျက်များနှင့် ကိရိယာများ",
+                fashion: "ဖက်ရှင်",
+                fashionDesc: "အဝတ်အစားများနှင့် အဆင်တန်ဆာများ",
+                home: "အိမ်နှင့်ဥယျာဉ်",
+                homeDesc: "အိမ်ထောင်ပရိဘောဂများနှင့် အလှဆင်ပစ္စည်းများ",
+                sports: "အားကစား",
+                sportsDesc: "ကိရိယာပစ္စည်းများနှင့် အဝတ်အစားများ",
+                featuredProducts: "ထင်ရှားသောကုန်ပစ္စည်းများ",
+                sale: "လျှော့စျေးရောင်း",
+                new: "အသစ်",
+                howToBuyTitle: "ဝယ်ယူနည်း",
+                step1Title: "ကုန်ပစ္စည်းများရှာဖွေပါ",
+                step1Desc: "ကျွန်ုပ်တို့၏ ကျယ်ပြန့်သောကုန်ပစ္စည်းရွေးချယ်မှုများကို ကြည့်ရှုပါ သို့မဟုတ် သင်ရှာဖွေနေသောအရာကို တိကျစွာရှာဖွေရန် ရှာဖွေဘားကိုအသုံးပြုပါ။",
+                step2Title: "ခြင်းတောင်းထဲထည့်ပါ",
+                step2Desc: "သင့်နှစ်သက်သောကုန်ပစ္စည်းများကိုရွေးချယ်ပြီး သင့်ရှော့ပင်ခြင်းတောင်းထဲထည့်ပါ။ လိုအပ်သလို အရေအတွက်များကို ချိန်ညှိနိုင်ပါသည်။",
+                step3Title: "ငွေချေခြင်း",
+                step3Desc: "သင့်ခြင်းတောင်းကိုပြန်လည်စစ်ဆေးပြီး ငွေချေခြင်းဆက်လက်လုပ်ဆောင်ပါ။ သင့်ပို့ဆောင်အချက်အလက်များကိုဖြည့်စွက်ပြီး ငွေပေးချေမှုနည်းလမ်းကိုရွေးချယ်ပါ။",
+                step4Title: "အမှာစာလက်ခံရရှိပါ",
+                step4Desc: "သင့်အမှာစာကိုစောင့်ကြည့်ပြီး သင့်တံခါးဝတွင်ကုန်ပစ္စည်းများကိုလက်ခံရရှိပါ။ သင့်အသစ်ကုန်ပစ္စည်းများကိုခံစားပါ။",
+                aboutUs: "ကျွန်ုပ်တို့အကြောင်း",
+                aboutUsDesc: "ShopHub သည် ဈေးနှုန်းချိုသာသောအရည်အသွေးမြင့်ကုန်ပစ္စည်းများအတွက် သင့်တစ်ခုတည်းသောဆိုက်ဖြစ်သည်။ ကျွန်ုပ်တို့သည် သင့်အတွက်အကောင်းဆုံးရှော့ပင်အတွေ့အကြုံကိုပေးအပ်ရန်ကတိပြုပါသည်။",
+                quickLinks: "လျင်မြန်သောလင့်ခ်များ",
+                aboutUsLink: "ကျွန်ုပ်တို့အကြောင်း",
+                contactUsLink: "ကျွန်ုပ်တို့ကိုဆက်သွယ်ပါ",
+                faqsLink: "မေးလေ့ရှိသောမေးခွန်းများ",
+                shippingLink: "ပို့ဆောင်မှုနှင့်ပြန်လည်ပေးအပ်မှုများ",
+                privacyLink: "ကိုယ်ရေးကိုယ်တာမူဝါဒ",
+                customerService: "ဖောက်သည်ဝန်ဆောင်မှု",
+                trackOrderLink: "အမှာစာစောင့်ကြည့်ရန်",
+                returnsLink: "ပြန်လည်ပေးအပ်မှုများ",
+                shippingInfoLink: "ပို့ဆောင်မှုအချက်အလက်",
+                paymentLink: "ငွေပေးချေမှုနည်းလမ်းများ",
+                warrantyLink: "အာမခံ",
+                newsletter: "သတင်းစာ",
+                newsletterDesc: "အထူးအစီအစဉ်များ၊ အခမဲ့လက်ဆောင်များနှင့် တစ်သက်တစ်ကြိမ်ရရှိနိုင်သောအထူးအစီအစဉ်များကို စာရင်းသွင်းလိုက်ပါ။",
+                customerSupport: "ဖောက်သည်အထောက်အပံ့",
+                welcomeMessage: "မင်္ဂလာပါ! ဒီနေ့ ဘယ်လိုကူညီပေးနိုင်မလဲ?"
+            }
+        };
+
+        // Current language
+        let currentLanguage = 'en';
+
+        // Toggle language menu
+        function toggleLanguageMenu() {
+            const menu = document.getElementById('languageMenu');
+            menu.classList.toggle('show');
+        }
+
+        // Change language
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            const menu = document.getElementById('languageMenu');
+            menu.classList.remove('show');
+            
+            // Update current language display
+            const langDisplay = {
+                'en': 'English',
+                'my': 'မြန်မာ'
+            };
+            document.getElementById('currentLang').textContent = langDisplay[lang];
+            
+            // Update active language option
+            document.querySelectorAll('.language-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update body class for Myanmar font
+            if (lang === 'my') {
+                document.body.classList.add('lang-my');
+            } else {
+                document.body.classList.remove('lang-my');
+            }
+            
+            // Update all elements with data-lang attribute
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update placeholder text
+            const searchInput = document.querySelector('.search-bar input');
+            if (lang === 'my') {
+                searchInput.placeholder = 'ကုန်ပစ္စည်းများရှာဖွေရန်...';
+            } else {
+                searchInput.placeholder = 'Search for products...';
+            }
+            
+            const chatInput = document.getElementById('chatInput');
+            if (lang === 'my') {
+                chatInput.placeholder = 'မက်ဆေ့ချ်ရိုက်ထည့်ပါ...';
+            } else {
+                chatInput.placeholder = 'Type a message...';
+            }
+        }
+
+        // Close language menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.querySelector('.language-dropdown');
+            if (!dropdown.contains(event.target)) {
+                document.getElementById('languageMenu').classList.remove('show');
+            }
+        });
+
+        // Chat functionality
+        const chatButton = document.getElementById('chatButton');
+        const chatBox = document.getElementById('chatBox');
+        const chatClose = document.getElementById('chatClose');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+        const chatMessages = document.getElementById('chatMessages');
+
+        // Chat bot responses
+        const botResponses = {
+            en: [
+                "Thank you for your message. How can I assist you further?",
+                "Our customer service team will get back to you within 24 hours.",
+                "You can track your order in the 'My Account' section.",
+                "We offer free shipping on orders over $50.",
+                "Our return policy allows returns within 30 days of purchase."
+            ],
+            my: [
+                "သင့်မက်ဆေ့ချ်အတွက်ကျေးဇူးတင်ပါသည်။ ကျွန်ုပ်ဘယ်လိုဆက်ကူညီပေးနိုင်မလဲ?",
+                "ကျွန်ုပ်တို့၏ဖောက်သည်ဝန်ဆောင်မှုအဖွဲ့သည် ၂၄ နာရီအတွင်းသင့်ကိုပြန်ဆက်ပေးပါမည်။",
+                "သင်သည် 'ကျွန်ုပ်၏အကောင့်' အပိုင်းတွင် သင့်အမှာစာကိုစောင့်ကြည့်နိုင်ပါသည်။",
+                "ကျွန်ုပ်တို့သည် $၅၀ ထက်ကျော်သောအမှာစာများအတွက် အခမဲ့ပို့ဆောင်မှုကိုပေးပါသည်။",
+                "ကျွန်ုပ်တို့၏ပြန်လည်ပေးအပ်မှုမူဝါဒသည် ဝယ်ယူပြီးနောက် ၃၀ ရက်အတွင်း ပြန်လည်ပေးအပ်ခြင်းကိုခွင့်ပြုပါသည်။"
+            ]
+        };
+
+        // Toggle chat box
+        chatButton.addEventListener('click', () => {
+            chatBox.style.display = 'flex';
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatBox.style.display = 'none';
+        });
+
+        // Send message
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.classList.add('message', 'user');
+                userMessage.innerHTML = `<div class="message-content">${message}</div>`;
+                chatMessages.appendChild(userMessage);
+
+                // Clear input
+                chatInput.value = '';
+
+                // Add bot response after a delay
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.classList.add('message', 'bot');
+                    
+                    // Get a random response based on current language
+                    const responses = botResponses[currentLanguage];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    
+                    botMessage.innerHTML = `<div class="message-content">${randomResponse}</div>`;
+                    chatMessages.appendChild(botMessage);
+                    
+                    // Scroll to bottom
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+                
+                // Scroll to bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const icon = this.querySelector('i');
+                
+                if (icon.classList.contains('fa-shopping-cart')) {
+                    // Update cart badge
+                    const badge = document.querySelector('.badge');
+                    const currentCount = parseInt(badge.textContent);
+                    badge.textContent = currentCount + 1;
+                    
+                    // Visual feedback
+                    this.style.backgroundColor = '#06ffa5';
+                    icon.style.color = 'white';
+                    
+                    setTimeout(() => {
+                        this.style.backgroundColor = '';
+                        icon.style.color = '';
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
